@@ -2,5 +2,20 @@
   "$schema": "https://docs.renovatebot.com/renovate-schema.json",
   "extends": [
     "github>MattWhite-personal/renovate-config"
+  ],
+  "lockFileMaintenance": {
+    "enabled": false
+  },
+  "packageRules": [
+    {
+      "description": "Temporarily pause Terraform and provider upgrades",
+      "matchManagers": ["terraform", "terraform-version"],
+      "enabled": false
+    },
+    {
+      "description": "Temporarily pause HashiCorp software upgrades",
+      "matchPackageNames": ["hashicorp/**", "terraform"],
+      "enabled": false
+    }
   ]
 }
