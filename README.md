@@ -33,7 +33,8 @@ Before you begin, ensure you have the following installed:
 
 2. **Initialize Terraform:**
     ```sh
-    terraform init
+    cd terraform
+    terraform init -lockfile=readonly
     ```
 
 3. **Configure your Azure credentials:**
