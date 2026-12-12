@@ -51,7 +51,7 @@ jobs:
 
       # Initialize a new or existing Terraform working directory by creating initial files, loading any remote state, downloading modules, etc.
       - name: Terraform Init
-        run: terraform init
+        run: terraform init -lockfile=readonly
       # Login to Azure CLI to support temporary runner IP allow-list
       - name: Setup Azure CLI
         uses: azure/login@a641126d1b8aa4d1fa005f4f92df94a3a4c4c906 # v3.1.0
