@@ -12,6 +12,9 @@ updates:
       day: "saturday"
       time: "05:00"
       timezone: "Europe/London"
+    # TEMPORARY (HCSEC-2026-64, 2026-12-05): pause Terraform provider and module updates.
+    ignore:
+      - dependency-name: "*"
     assignees:
       - "MattWhite-personal"
     commit-message:
@@ -23,6 +26,9 @@ updates:
       day: "saturday"
       time: "05:00"
       timezone: "Europe/London"
+    # TEMPORARY (HCSEC-2026-64, 2026-12-05): pause HashiCorp GitHub Action updates.
+    ignore:
+      - dependency-name: "hashicorp/*"
     commit-message:
       prefix: ":dependabot: "
     assignees:

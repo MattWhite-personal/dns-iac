@@ -14,6 +14,9 @@ jobs:
   terraform-unit-tests:
     name: 'Terraform Unit Tests'
     runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: ./terraform
     
     steps:
     # Checkout the repository to the GitHub Actions runner
@@ -23,10 +26,12 @@ jobs:
     # Install the latest version of Terraform CLI and configure the Terraform CLI configuration file with a Terraform Cloud user API token
     - name: Setup Terraform
       uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4.0.1
+      with:
+        terraform_version: "1.17.3"
 
     # Initialize a new or existing Terraform working directory by creating initial files, loading any remote state, downloading modules, etc.
     - name: Terraform Init
-      run: terraform init -backend=false
+      run: terraform init -backend=false -lockfile=readonly
 
     # Validate terraform files
     - name: Terraform Validate
